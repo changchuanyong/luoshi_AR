@@ -1,4 +1,4 @@
-"""RCI 实时模式测试：左臂各关节小幅度往返运动（复用 drivers.arm_control 的 RCI 路径）"""
+"""RCI 实时模式示例：左臂各关节小幅度往返运动（复用 drivers.arm_control 的 RCI 路径）"""
 import argparse
 import math
 import sys

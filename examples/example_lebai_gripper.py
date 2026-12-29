@@ -1,4 +1,4 @@
-"""乐白夹爪全指令真机验证（协议 V1.5；运动项在前，flash 保存项 --flash 可选最后跑）"""
+"""乐白夹爪全指令真机示例（协议 V1.5；运动项在前，flash 保存项 --flash 可选最后跑）"""
 import sys
 from pathlib import Path
 

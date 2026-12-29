@@ -1,0 +1,29 @@
+# 珞石 AR 双臂网络与 RCI 配置
+# RCI 的 IP 一律等于运行 SDK 的 PC 在机器人网段的网卡地址，不是控制器 IP
+
+network:
+  local_ip: 192.168.2.100   # PC enp196s0；同网卡另有 192.168.0.100、WiFi 192.168.5.109，均不用于机器人
+  arms:
+    left: 192.168.2.161
+    right: 192.168.2.160
+
+rci:
+  # RobotAssist 通信->RCI设置 的 IP 字段填 network.local_ip
+  port: 1337
+  tolerance: 20             # 包丢失阈值，Linux 建议 >=20；HMI 默认 0 过严
+  # 生效步骤：关使能(打开时字段灰置) -> 改 IP/阈值 -> 开使能 -> 自动模式 -> 上电
+  # 生效后 HMI 点动/拖动被禁止；要点动先关 RCI 使能
+  # SDK RT 不依赖 HMI RCI 使能（关着实测可跑）；该开关只约束原 RCI 客户端
+  # Python RT 必须显式传 local_ip（空串报 1338 Failed to open UDP socket）；NRT 可省略
+  # C++ connectToRobot(机器人IP, 本地IP)：旧示例 192.168.2.222 须改为 local_ip
+
+gripper:                    # 乐白 LMG-90，右臂末端 xPanel RS485 透传
+  arm_ip: 192.168.2.160
+  slave: 2                  # 两臂均已写 flash，禁止改（地址命令触发夹爪重启）
+  protocol: V1.5
+
+# 代码默认值位置（换网段同步改）：
+#   src/main.py LEFT_IP/RIGHT_IP；examples/example_rci.py --ip/--local-ip；
+#   src/drivers/lebai_gripper.py GRIPPER_ARM_IP/GRIPPER_SLAVE
+# 换网段 checklist：控制器 IP -> 两臂 RCI 页 IP/阈值 -> SDK local_ip 与代码默认值 -> 网卡同网段
+# 验证：python3 src/main.py（只读）；python3 examples/example_rci.py（真机，注意安全）

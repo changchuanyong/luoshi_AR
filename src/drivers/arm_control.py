@@ -5,7 +5,8 @@
   点动  : manual+上电; startJog 按速率/步长寸动, 步长到位自行停止但必须 stop() 结束 jog 状态
 实时 RT/RCI（1kHz 外部闭环）：
   automatic+上电; RtCommandMode; ArRobot 必须显式传本机 IP(空串报 1338 UDP 错误);
-  包丢失阈值须在切模式前设置; 生效后 HMI 点动被禁止, 回点动须先退 RT 切 manual
+  包丢失阈值须在切模式前设置; 生效后 HMI 点动被禁止, 回点动须先退 RT 切 manual;
+  不依赖 HMI RCI 使能开关(关着实测可跑, 该开关只约束原 RCI 客户端)
 """
 import math
 import sys

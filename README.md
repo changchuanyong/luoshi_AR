@@ -2,7 +2,7 @@
 
 基于珞石 xCore Python SDK（v0.7.1.ar_14）的 AR10 双臂（7 轴协作臂）二次开发项目，含乐白 LMG-90 夹爪驱动（末端 xPanel RS485 透传，协议 V1.5）与 RCI 实时控制测试。
 
-> **安全警告：本项目直接控制真实机械臂。** 运行任何运动/夹爪脚本前确认现场安全、急停可达。`tests/` 下脚本一运行就动真机，无 dry-run 模式。
+> **安全警告：本项目直接控制真实机械臂。** 运行任何运动/夹爪脚本前确认现场安全、急停可达。`examples/` 下脚本一运行就动真机，无 dry-run 模式。
 
 ## 目录结构
 
@@ -13,9 +13,9 @@ ar_project/
 │   └── drivers/
 │       ├── arm_control.py    # 真实运动使能 + 单关节慢速运动（NRT）
 │       └── lebai_gripper.py  # 乐白夹爪驱动 + CLI（status/init/open/close）
-├── tests/
-│   ├── test_rci.py           # RCI 实时模式各关节小幅度往返测试
-│   └── test_lebai_gripper.py # 夹爪全指令真机验证
+├── examples/
+│   ├── example_rci.py           # RCI 实时模式各关节小幅度往返示例
+│   └── example_lebai_gripper.py # 夹爪全指令真机示例
 ├── third_party/              # xCore Python SDK（git 忽略，需自备，见下）
 └── .gitignore
 ```
@@ -48,11 +48,11 @@ python3 src/drivers/lebai_gripper.py status
 python3 src/drivers/lebai_gripper.py open
 python3 src/drivers/lebai_gripper.py close --force 30
 
-# RCI 实时测试：左臂 7 关节各 2° 往返，结束自动恢复 manual+上电
-python3 tests/test_rci.py --delta-deg 2 --duration 2
+# RCI 实时示例：左臂 7 关节各 2° 往返，结束自动恢复 manual+上电
+python3 examples/example_rci.py --delta-deg 2 --duration 2
 
-# 夹爪全指令验证（--flash / --address 为可选项，默认跳过）
-python3 tests/test_lebai_gripper.py
+# 夹爪全指令示例（--flash / --address 为可选项，默认跳过）
+python3 examples/example_lebai_gripper.py
 ```
 
 ## 控制模式说明
@@ -67,9 +67,10 @@ python3 tests/test_lebai_gripper.py
 - AR 不支持 `setxPanelRS485`（-290）：末端供电/485 模式须在 RobotAssist 的 xPanel 页设置并保存。
 - 夹爪从站地址两臂均已写 flash 为 2；地址命令会触发夹爪重启，驱动禁止下发（`set_slave_address` 抛 NotImplementedError）。
 - SDK 切过 `RtCommandMode` 后原 RCI 客户端被占用：须切回非实时并调 `useRciClient(true)`（仅 C++ SDK 提供）。
-- `tests/test_lebai_gripper.py` 无 argparse，带任何参数都会直接跑真机。
+- `examples/example_lebai_gripper.py` 无 argparse，带任何参数都会直接跑真机。
 
 ## 参考
 
+- 网络与 RCI 配置：[config.yaml](config.yaml)
 - xCore SDK 在线文档：https://docs.rokae.com/docs/SDK/cpp
 - 随附手册：AR10 硬件安装、xCore 控制系统使用手册 V3.2、末端透传使用手册（见上级目录 `ar机械臂/`）
